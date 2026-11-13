@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 320">
+  <title>De la adquisición al informe</title>
+  <rect width="840" height="320" fill="#eee8de"/>
+  <g fill="#faf6ee" stroke="#bba691">
+    <rect x="20" y="30" width="248" height="260" rx="8"/>
+    <rect x="296" y="30" width="248" height="260" rx="8"/>
+    <rect x="572" y="30" width="248" height="260" rx="8"/>
+  </g>
+  <g fill="none" stroke="#345b62" stroke-width="4">
+    <path d="M60 90H228M60 115H228M60 140H228M60 165H228M86 75V180M130 75V180M174 75V180M218 75V180"/>
+    <path d="M325 155Q420 20 515 155M337 169Q420 51 503 169M350 182Q420 84 490 182"/>
+    <path d="M648 73H744V181H648Z M666 104H726M666 128H726M666 152H710"/>
+  </g>
+  <g font-family="Arial,sans-serif" fill="#2b2824" text-anchor="middle">
+    <g font-size="22" font-weight="bold">
+      <text x="144" y="225">Adquisición</text>
+      <text x="420" y="225">Interpretación</text>
+      <text x="696" y="225">Informe</text>
+    </g>
+    <g font-size="17">
+      <text x="144" y="253">Cobertura y calidad</text>
+      <text x="420" y="253">Evidencia e hipótesis</text>
+      <text x="696" y="253">Conclusión y límites</text>
+    </g>
+  </g>
+</svg>

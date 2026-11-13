@@ -8,7 +8,10 @@
   },
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve"
+    "start": "eleventy --serve",
+    "build:atlas": "eleventy --output=.atlas-build && node scripts/build-atlas-preview.mjs && node scripts/check-atlas-preview.mjs",
+    "check:atlas": "node scripts/check-atlas-preview.mjs",
+    "build:publish": "npm run build:atlas && node scripts/build-atlas-production.mjs"
   },
   "repository": {
     "type": "git",
@@ -18,6 +21,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.6"
+    "@11ty/eleventy": "^3.1.6",
+    "linkedom": "^0.18.15"
   }
 }

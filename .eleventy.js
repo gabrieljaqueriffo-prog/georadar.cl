@@ -14,6 +14,10 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.ignores.add("scripts/**");
   eleventyConfig.ignores.add("content/**");
   eleventyConfig.ignores.add("_includes/**");
+  // Los borradores privados y respaldos nunca son entradas publicables.
+  for (const path of [".atlas-build/**", "_atlas-production/**", "output/**", "tmp/**", ".migration-backup/**", "claude/**", "competitor-profiles/**", "entregables/**"]) {
+    eleventyConfig.ignores.add(path);
+  }
 
   return {
     // Procesar archivos HTML con Nunjucks para habilitar {% include %}

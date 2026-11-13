@@ -1,0 +1,56 @@
+.atlas-tool-hero {
+  background: #eee8de;
+  border-bottom: 1px solid #d4c7b7;
+  padding: clamp(3rem, 8vw, 7rem) 0;
+}
+.atlas-tool-hero .container {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+}
+.atlas-tool-hero h1 {
+  max-width: 16ch;
+  font-size: clamp(2.6rem, 6vw, 5rem);
+  line-height: 1.02;
+}
+.atlas-tool-hero .lead { max-width: 55ch; }
+.atlas-tool-hero .atlas-technical-figure { width: 100%; margin: 0; }
+.atlas-tool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.atlas-tool-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1rem, 2.8vw, 2rem);
+  border: 1px solid #d4c7b7;
+  background: #faf7f1;
+}
+.atlas-tool-card h3 { margin-block: .5rem 1rem; }
+.atlas-tool-card dl { margin-block: 1rem 1.5rem; }
+.atlas-tool-card dt {
+  border-top: 1px solid #e0d7ca;
+  padding-top: .8rem;
+  font-weight: 700;
+}
+.atlas-tool-card dd { margin: .25rem 0 .8rem; }
+.atlas-tool-card .btn { align-self: flex-start; margin-top: auto; }
+.atlas-tool-example {
+  background: #eee8de;
+  border-block: 1px solid #d4c7b7;
+}
+.atlas-tool-example .container { max-width: 920px; }
+.atlas-tool-example li { margin-block: .8rem; }
+.atlas-tool-example aside {
+  padding: 1rem 1.25rem;
+  margin-block: 1.5rem;
+  border-left: 3px solid #92513a;
+  background: #faf7f1;
+}
+@media (max-width: 860px) {
+  .atlas-tool-hero .container,
+  .atlas-tool-grid { grid-template-columns: minmax(0, 1fr); }
+}
