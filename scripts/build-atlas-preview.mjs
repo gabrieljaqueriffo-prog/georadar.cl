@@ -247,6 +247,7 @@ for (const route of routes) {
   for (const node of document.querySelectorAll('script[src]')) if (/equipos-gpr-selector/.test(node.getAttribute('src'))) node.remove();
   document.body.insertAdjacentHTML('afterbegin', nav);
   document.body.insertAdjacentHTML('beforeend', footer);
+  document.head.insertAdjacentHTML('beforeend', '<link rel="icon" href="/favicon.png?v=20261113" type="image/png"><link rel="apple-touch-icon" href="/favicon.png?v=20261113">');
   const style = document.createElement('style');
   style.textContent = '.atlas-editorial-panel{padding:clamp(24px,4vw,48px);border:1px solid #cfc5b7;background:#eee8de;align-self:center}.atlas-editorial-panel h2{font-size:clamp(24px,3vw,38px)}.atlas-editorial-panel ol{list-style:none;padding:0;margin:28px 0}.atlas-editorial-panel li{padding:14px 0;border-top:1px solid #d1c6b6}.atlas-editorial-panel strong,.atlas-editorial-panel span{display:block}.atlas-editorial-panel span{font-size:14px;margin-top:4px}.atlas-editorial-panel a{color:inherit}.hero-grid{grid-template-columns:1fr!important}.atlas-editorial-panel p{margin-top:0}@media(max-width:760px){.atlas-hero-grid{grid-template-columns:1fr!important}.atlas-editorial-panel{margin-top:20px}}';
   style.textContent += '.atlas-technical-figure{margin:clamp(20px,4vw,56px) auto;width:min(100% - 32px,960px);align-self:center}.atlas-hero-grid .atlas-technical-figure{width:100%;margin:0}.atlas-technical-figure img{display:block;width:100%;height:auto;border:1px solid #cfc5b7}.card .atlas-technical-figure{width:100%;margin:0 0 1rem}.card .atlas-technical-figure figcaption{font-size:.8rem}.atlas-technical-figure figcaption,.atlas-example-note{font-size:.875rem;color:#53493e;margin-top:.7rem}.atlas-training-links{background:#eee8de}.atlas-training-level{margin-block:2.5rem;padding:clamp(16px,3vw,36px);border-top:2px solid #a88768;background:#f2ede5}.atlas-training-level h3{margin-top:0}.atlas-training-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.atlas-training-comparison article{background:#f7f3ed;border:1px solid #cfc5b7;padding:clamp(16px,3vw,30px)}@media(max-width:660px){.atlas-training-comparison{grid-template-columns:1fr}}';
@@ -291,6 +292,8 @@ while (pending.size) {
   } else await copyFile(source, target);
   saved.add(asset);
 }
+await copyFile(path.join(root, 'favicon.png'), path.join(output, 'favicon.png'));
+saved.add('/favicon.png');
 await writeFile(path.join(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 await writeFile(path.join(output, '404.html'), '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Página no disponible | ATLAS GPR</title><h1>Página no disponible</h1><a href="/">Ir a la biblioteca</a></html>');
 await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n');
