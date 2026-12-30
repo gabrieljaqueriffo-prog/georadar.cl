@@ -27,6 +27,15 @@ Cada entrada tiene los siguientes campos obligatorios:
 
 ---
 
+## 2026-12-30 · seo (nombre del sitio, título al compartir y peso de portada)
+
+- **Tipo:** seo | fix
+- **Archivos:** `scripts/build-atlas-preview.mjs`, `scripts/recuperar-casos-atlas.mjs`, `assets/images/editorial/gpr-configuracion-grilla-conceptual.webp` (nuevo), dos artículos de `biblioteca/`
+- **Motivo:** los títulos y los datos estructurados usaban dos nombres para el mismo sitio, el título al compartir la portada estaba mal redactado y su imagen principal pesaba 3 MB.
+- **Impacto:** GeoRadar.cl queda como nombre del sitio y ATLAS GPR como nombre alternativo y de la biblioteca. La imagen de portada baja a 208 KB. El PNG original se conserva en el repositorio.
+- **Riesgo:** Bajo. No cambian URL, canónicas ni textos visibles de las páginas.
+- **Proxima accion:** definir si las cinco páginas de sector y equipos recuperan contenido educativo. Se redujeron el 2026-11-13 (`a9f7c46`).
+
 ## 2026-12-30 · architecture (reparto con Geo Análisis)
 
 - **Tipo:** architecture | seo | content

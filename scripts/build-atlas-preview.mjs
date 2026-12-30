@@ -40,7 +40,7 @@ const visuals = {
   '/biblioteca/no-existe-configuracion-universal-georradar/': ['/assets/images/editorial/atlas-ai-configuration.webp', 'Muestras de hormigón, arena y arcilla en una mesa', 'Ilustración generada con IA. Materiales de características distintas para ilustrar la selección según el medio.'],
   '/biblioteca/capacitacion-georradar-adquirir-procesar-interpretar/': ['/assets/images/editorial/atlas-ai-training.webp', 'Cuaderno y muestras de materiales en una mesa de trabajo', 'Ilustración generada con IA. Preparación de una práctica de interpretación.'],
   '/biblioteca/localizar-fibra-optica-enterrada-con-georradar/': ['/assets/images/editorial/atlas-ai-fiber.webp', 'Extremo de un conducto protector y muestra separada de un cable', 'Ilustración generada con IA. Muestras de cable y conducto. Su aspecto visible no establece qué puede detectar el GPR.'],
-  '/': ['/assets/images/editorial/gpr-configuracion-grilla-conceptual.png', 'Grilla de adquisición GPR, perfil y vista en planta', 'Ilustración conceptual. La posición de cada perfil ayuda a evaluar la continuidad de una respuesta.'],
+  '/': ['/assets/images/editorial/gpr-configuracion-grilla-conceptual.webp', 'Grilla de adquisición GPR, perfil y vista en planta', 'Ilustración conceptual. La posición de cada perfil ayuda a evaluar la continuidad de una respuesta.'],
   '/mentoria/': ['/assets/images/field/mentoria-radargrama-ducto.webp', 'Perfil GPR en escala de grises con respuestas localizadas', 'Radargrama real para observar cómo cambia la respuesta a lo largo de un perfil.'],
   '/capacitacion-gpr/': ['/assets/images/editorial/atlas-flujo-capacitacion.svg', 'Tres etapas del programa: adquisición, interpretación e informe', 'Esquema del programa. El equipo conecta la calidad del registro con la interpretación y la conclusión que entrega.'],
   '/biblioteca/que-puede-decirnos-una-senal-gpr-ademas-de-una-imagen/': ['/assets/images/editorial/senal-gpr-radargrama-real.webp', 'Radargrama con reflexiones localizadas y cambios de continuidad', 'Radargrama real. La forma y la continuidad de la señal ayudan a formular hipótesis.'],
@@ -108,7 +108,7 @@ const trainingPages = {
   }
 };
 function trainingPage(route, { title, lead, content, action, contact }) {
-  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | ATLAS GPR</title><meta name="description" content="${lead}"><link rel="canonical" href="https://georadar.cl${route}"><link rel="stylesheet" href="/assets/css/shared.css"></head><body class="page-atlas"><main><header class="hero"><div class="container hero-content"><p class="eyebrow">Formación en georradar</p><h1>${title}</h1><p class="lead">${lead}</p><a class="btn btn-primary" href="#consulta">${action}</a></div></header><section><div class="container">${content}<h2 id="consulta">${action}</h2><p>${contact.text}</p><p><a class="btn btn-primary" href="${contact.href}">${contact.label} ↗</a></p></div></section></main><script src="/assets/js/main.js"></script></body></html>`;
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} | GeoRadar.cl</title><meta name="description" content="${lead}"><link rel="canonical" href="https://georadar.cl${route}"><link rel="stylesheet" href="/assets/css/shared.css"></head><body class="page-atlas"><main><header class="hero"><div class="container hero-content"><p class="eyebrow">Formación en georradar</p><h1>${title}</h1><p class="lead">${lead}</p><a class="btn btn-primary" href="#consulta">${action}</a></div></header><section><div class="container">${content}<h2 id="consulta">${action}</h2><p>${contact.text}</p><p><a class="btn btn-primary" href="${contact.href}">${contact.label} ↗</a></p></div></section></main><script src="/assets/js/main.js"></script></body></html>`;
 }
 for (const route of routes) {
   const relative = route === '/' ? 'index.html' : `${decodeURIComponent(route).replace(/^\//, '')}index.html`;
@@ -152,7 +152,8 @@ for (const route of routes) {
     }
   }
   if (route === '/') {
-    document.title = 'ATLAS GPR | Guías y herramientas para comprender el subsuelo';
+    document.title = 'GeoRadar.cl | Guías y herramientas para comprender el subsuelo';
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) meta.setAttribute('content', 'Georradar GPR en Chile | Guías y herramientas');
     document.querySelector('.atlas-hero-deck').textContent = 'Guías y herramientas para entender qué muestra una señal de georradar, qué interpretaciones admite y qué conviene verificar antes de intervenir.';
     const hero = document.querySelector('.atlas-hero-grid');
     const decisionSection = document.querySelector('section[aria-labelledby="decidir-title"]');
@@ -260,7 +261,7 @@ for (const route of routes) {
   robots.setAttribute('content', 'noindex, nofollow');
   const schema = document.createElement('script');
   schema.type = 'application/ld+json';
-  schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: document.title, url: `https://georadar.cl${route}`, inLanguage: 'es', isPartOf: { '@type': 'WebSite', name: 'ATLAS GPR', url: 'https://georadar.cl/' } });
+  schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebPage', name: document.title, url: `https://georadar.cl${route}`, inLanguage: 'es', isPartOf: { '@type': 'WebSite', name: 'GeoRadar.cl', alternateName: 'ATLAS GPR', url: 'https://georadar.cl/' } });
   document.head.appendChild(schema);
   for (const node of document.querySelectorAll('link[href], script[src], img[src]')) {
     const value = node.getAttribute('href') || node.getAttribute('src');
@@ -297,7 +298,7 @@ while (pending.size) {
 await copyFile(path.join(root, 'favicon.png'), path.join(output, 'favicon.png'));
 saved.add('/favicon.png');
 await writeFile(path.join(output, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-await writeFile(path.join(output, '404.html'), '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Página no disponible | ATLAS GPR</title><h1>Página no disponible</h1><a href="/">Ir a la biblioteca</a></html>');
+await writeFile(path.join(output, '404.html'), '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Página no disponible | GeoRadar.cl</title><h1>Página no disponible</h1><a href="/">Ir a la biblioteca</a></html>');
 await writeFile(path.join(output, '_headers'), '/*\n  X-Robots-Tag: noindex, nofollow\n');
 const manifest = { created: new Date().toISOString(), output, routes, assets: [...saved], contact: { address: 'contacto@georadar.cl', enabled: true }, excluded: ['casos', 'validacion', 'fotografías corporativas sin revisión'], published: false };
 await writeFile('output/atlas-educativo-manifest.json', JSON.stringify(manifest, null, 2));
