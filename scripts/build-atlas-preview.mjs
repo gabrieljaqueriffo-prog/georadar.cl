@@ -1,6 +1,7 @@
 import { parseHTML } from 'linkedom';
 import { readFile, writeFile, mkdir, copyFile, mkdtemp } from 'node:fs/promises';
 import path from 'node:path';
+import { guides } from './guias-sector.mjs';
 
 // Borrador separado: no modifica fuentes históricas ni la salida de producción.
 const root = process.cwd();
@@ -17,15 +18,8 @@ const pending = new Set();
 const saved = new Set();
 const nav = `<nav class="nav" aria-label="Navegación principal"><div class="container"><a class="logo" href="/" aria-label="Ir al inicio de GeoRadar.cl"><img src="/assets/images/brand/georadar-logo-primary.png" width="761" height="181" alt="GeoRadar.cl"></a><button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menú"><span aria-hidden="true">☰</span></button><ul class="nav-links" id="nav-menu"><li><a href="/biblioteca/">Biblioteca</a></li><li><a href="/glosario/">Glosario</a></li><li><a href="/herramientas/">Herramientas</a></li><li><a href="/aprender-gpr/">Aprender GPR</a></li><li><a href="/mentoria/">Mentoría 1:1</a></li><li><a href="/capacitacion-gpr/">Capacitación</a></li></ul></div></nav>`;
 const footer = `<footer class="footer-v2"><div class="container footer-v2-main"><div><a class="footer-v2-logo" href="/" aria-label="Ir al inicio de GeoRadar.cl"><img src="/assets/images/brand/georadar-logo-white.png" width="761" height="181" alt="GeoRadar.cl"></a><p>Conocimiento para comprender el subsuelo antes de intervenirlo.</p></div><div><p class="footer-v2-heading">Contacto editorial</p><p><a href="mailto:contacto@georadar.cl">contacto@georadar.cl</a></p></div></div><div class="container footer-v2-bottom"><span>Biblioteca de georradar, métodos y limitaciones.</span></div></footer>`;
-const topics = {
-  '/mineria/': ['Georradar en minería', 'El GPR puede aportar información sobre interferencias, rellenos y anomalías antes de intervenir una faena. Su alcance depende de la conductividad del terreno, la frecuencia y el contraste entre materiales.', '/biblioteca/como-el-georradar-reduce-el-riesgo-en-faenas-mineras/'],
-  '/construccion/': ['Georradar en construcción', 'La inspección de hormigón y del terreno permite estudiar contrastes compatibles con armaduras, ductos o cambios de material. Una anomalía requiere interpretación y, cuando corresponda, verificación complementaria.', '/biblioteca/como-detecta-el-georradar-objetos-en-el-hormigon/'],
-  '/utilities/': ['Redes e infraestructura enterrada', 'La localización de redes combina antecedentes, georradar y métodos complementarios. El GPR no identifica automáticamente el material, el uso o el estado de una instalación.', '/biblioteca/localizar-fibra-optica-enterrada-con-georradar/'],
-  '/forense/': ['Georradar e investigación forense', 'La prospección puede delimitar anomalías y orientar una investigación. Una respuesta del radar no confirma por sí sola la presencia de restos ni sustituye los protocolos de investigación y verificación.', '/georadar/'],
-  '/equipos-gpr/': ['Cómo comparar equipos GPR', 'La elección depende del objetivo, el material, la cobertura y la resolución requerida. La frecuencia nominal no determina por sí sola la profundidad útil. Esta guía ofrece criterios generales y no constituye una oferta de suministro.', '/herramientas/selector-antena/']
-};
-function educationalMain(title, description, link) {
-  return `<main><header class="hero"><div class="container hero-content"><p class="eyebrow">ATLAS de conocimiento</p><h1>${title}</h1><p class="lead">${description}</p></div></header><section><div class="container"><h2>Antes de interpretar un resultado</h2><p>Defina el objetivo, revise las condiciones del medio y distinga los datos observados de las hipótesis. Los resultados dependen del sitio y necesitan validación adecuada a la decisión.</p><a class="btn btn-primary" href="${link}">Profundizar en el tema</a> <a class="btn btn-outline" href="/herramientas/">Explorar herramientas</a></div></section></main>`;
+function educationalMain({ h1, lead, body, faq }) {
+  return `<main><header class="hero"><div class="container hero-content"><p class="eyebrow">Guía técnica</p><h1>${h1}</h1><p class="lead">${lead}</p></div></header><section class="atlas-guide"><div class="container">${body}\n<div id="casos-aplicados"></div>\n${faq}</div></section></main>`;
 }
 const visuals = {
   '/biblioteca/como-influye-la-frecuencia-de-antena-gpr/': ['/assets/images/editorial/atlas-ai-frequency.webp', 'Dos cuadernos de campo, uno con una cuadrícula visible', 'Ilustración generada con IA. Analogía visual de escala y resolución.'],
@@ -114,11 +108,14 @@ for (const route of routes) {
   const relative = route === '/' ? 'index.html' : `${decodeURIComponent(route).replace(/^\//, '')}index.html`;
   const original = trainingPages[route] ? trainingPage(route, trainingPages[route]) : await readFile(path.join(input, relative), 'utf8');
   const { document } = parseHTML(original);
-  if (topics[route]) {
+  if (guides[route]) {
     document.querySelector('main')?.remove();
     // Estas páginas antiguas tienen secciones fuera de main.
     for (const node of [...document.body.children]) if (!['SCRIPT', 'NAV', 'FOOTER'].includes(node.tagName)) node.remove();
-    document.body.insertAdjacentHTML('afterbegin', educationalMain(...topics[route]));
+    document.body.insertAdjacentHTML('afterbegin', educationalMain(guides[route]));
+    document.title = `${guides[route].title} | GeoRadar.cl`;
+    for (const meta of document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[name="twitter:description"]')) meta.setAttribute('content', guides[route].description);
+    for (const meta of document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]')) meta.setAttribute('content', document.title);
     for (const script of document.querySelectorAll('script[src]')) if (!script.getAttribute('src').includes('main.js')) script.remove();
   }
   for (const node of document.querySelectorAll('nav.nav, footer, .topbar, .atlas-proof, .case-feature, .cta-final, .equipment-cta, .equipment-mentoring, script[type="application/ld+json"], link[rel*="icon"], meta[http-equiv="refresh"]')) node.remove();
@@ -254,6 +251,7 @@ for (const route of routes) {
   const style = document.createElement('style');
   style.textContent = '.atlas-editorial-panel{padding:clamp(24px,4vw,48px);border:1px solid #cfc5b7;background:#eee8de;align-self:center}.atlas-editorial-panel h2{font-size:clamp(24px,3vw,38px)}.atlas-editorial-panel ol{list-style:none;padding:0;margin:28px 0}.atlas-editorial-panel li{padding:14px 0;border-top:1px solid #d1c6b6}.atlas-editorial-panel strong,.atlas-editorial-panel span{display:block}.atlas-editorial-panel span{font-size:14px;margin-top:4px}.atlas-editorial-panel a{color:inherit}.hero-grid{grid-template-columns:1fr!important}.atlas-editorial-panel p{margin-top:0}@media(max-width:760px){.atlas-hero-grid{grid-template-columns:1fr!important}.atlas-editorial-panel{margin-top:20px}}';
   style.textContent += '.atlas-technical-figure{margin:clamp(20px,4vw,56px) auto;width:min(100% - 32px,960px);align-self:center}.atlas-hero-grid .atlas-technical-figure{width:100%;margin:0}.atlas-technical-figure img{display:block;width:100%;height:auto;border:1px solid #cfc5b7}.card .atlas-technical-figure{width:100%;margin:0 0 1rem}.card .atlas-technical-figure figcaption{font-size:.8rem}.atlas-technical-figure figcaption,.atlas-example-note{font-size:.875rem;color:#53493e;margin-top:.7rem}.atlas-training-links{background:#eee8de}.atlas-training-level{margin-block:2.5rem;padding:clamp(16px,3vw,36px);border-top:2px solid #a88768;background:#f2ede5}.atlas-training-level h3{margin-top:0}.atlas-training-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.atlas-training-comparison article{background:#f7f3ed;border:1px solid #cfc5b7;padding:clamp(16px,3vw,30px)}@media(max-width:660px){.atlas-training-comparison{grid-template-columns:1fr}}';
+  if (guides[route]) style.textContent += 'body.page-atlas .atlas-guide>.container>*{max-width:836px}body.page-atlas .atlas-guide h2{margin-top:2.5rem}body.page-atlas .atlas-guide h2:first-child{margin-top:0}body.page-atlas .atlas-guide h3{margin-top:1.5rem}body.page-atlas .atlas-guide ul,body.page-atlas .atlas-guide ol{padding-left:1.4rem}body.page-atlas .atlas-guide ul{list-style:disc}body.page-atlas .atlas-guide li{margin-block:.5rem}body.page-atlas .atlas-table{overflow-x:auto;margin-block:1.25rem}body.page-atlas .atlas-table table{width:100%;border-collapse:collapse}body.page-atlas .atlas-table th,body.page-atlas .atlas-table td{padding:.75rem;border:1px solid #cfc5b7;text-align:left;vertical-align:top}body.page-atlas .atlas-table th{background:transparent;color:#201d18;font:inherit;font-weight:600;letter-spacing:normal;text-transform:none}body.page-atlas .atlas-table thead th{background:#eee8de}@media(max-width:600px){body.page-atlas .atlas-table th,body.page-atlas .atlas-table td{padding:.5rem}}';
   document.head.appendChild(style);
   if (route === '/') style.textContent += '.atlas-home-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}.atlas-home-paths .card{display:flex;flex-direction:column;gap:.75rem}.atlas-home-paths .card img{aspect-ratio:3/2;object-fit:cover}.atlas-home-paths .card>a{margin-top:auto}.atlas-home-reading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:center}.atlas-home-reading .atlas-technical-figure{width:100%;margin:0}.atlas-home-reading li{margin-block:.7rem}@media(max-width:760px){.atlas-home-paths,.atlas-home-reading{grid-template-columns:1fr}}';
   let robots = document.querySelector('meta[name="robots"]');

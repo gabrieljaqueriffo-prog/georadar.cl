@@ -27,6 +27,15 @@ Cada entrada tiene los siguientes campos obligatorios:
 
 ---
 
+## 2026-12-30 · content (cinco guías de sector y equipos)
+
+- **Tipo:** content | seo | fix
+- **Archivos:** `scripts/guias-sector.mjs` (nuevo), `scripts/build-atlas-preview.mjs`, `scripts/geo-analisis.mjs`, `biblioteca/como-detecta-el-georradar-objetos-en-el-hormigon/index.html`
+- **Motivo:** Minería, Redes, Construcción, Forense y Equipos publicaban unas 70 palabras cada una. La guía de hormigón indicaba 5 cm como longitud de onda a 600 MHz, valor cercano a un cuarto de la longitud real.
+- **Impacto:** cada página responde la pregunta principal, explica límites, preparación y preguntas frecuentes, y cita fuentes. La longitud de onda queda en 17 a 20 cm a 600 MHz y en 4 a 5 cm a 2,3 GHz. No cambian URL ni navegación.
+- **Riesgo:** Bajo. Los textos y los datos de terreno fueron aprobados antes de publicar.
+- **Proxima accion:** medir en Search Console entre el 10 y el 24 de febrero de 2027. Si se edita una guía, actualizar también su copia en geoanalisis.cl.
+
 ## 2026-12-30 · seo (nombre del sitio, título al compartir y peso de portada)
 
 - **Tipo:** seo | fix
