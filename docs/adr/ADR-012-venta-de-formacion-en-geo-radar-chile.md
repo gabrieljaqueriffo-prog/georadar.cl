@@ -1,6 +1,6 @@
 # ADR-012: La formación GPR se vende en Geo Radar Chile; ATLAS enseña y deriva
 
-**Estado:** Aprobado
+**Estado:** Aprobado. Reemplazado parcialmente por ADR-013.
 **Fecha:** 2026-09-30
 **Reemplaza parcialmente:** ADR-003 (lugar de venta de la mentoría) y ADR-011 (destino "Mentoría" dentro del grupo de navegación)
 

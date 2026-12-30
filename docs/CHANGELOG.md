@@ -27,6 +27,15 @@ Cada entrada tiene los siguientes campos obligatorios:
 
 ---
 
+## 2026-12-30 · architecture (reparto con Geo Análisis)
+
+- **Tipo:** architecture | seo | content
+- **Archivos:** `scripts/geo-analisis.mjs` (nuevo), `scripts/build-atlas-production.mjs`, `scripts/build-atlas-preview.mjs`, `docs/adr/ADR-013-geo-analisis-casos-y-derivacion.md` (nuevo)
+- **Motivo:** ATLAS y Geo Análisis publicaban los mismos contenidos y competían entre sí.
+- **Impacto:** guías, sectores y herramientas enlazan al servicio equivalente; los seis casos quedan como resumen con enlace al caso completo; mentoría y capacitación derivan la consulta a Geo Análisis.
+- **Riesgo:** Medio. Los casos pueden perder visibilidad en ATLAS mientras el buscador reconoce la versión de Geo Análisis.
+- **Proxima accion:** revisar Search Console de ambos sitios entre 6 y 8 semanas después de publicar.
+
 ## 2026-10-10 · content (fibra óptica enterrada)
 
 - **Tipo:** content | seo
