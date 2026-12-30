@@ -1,6 +1,6 @@
 # ADR-004 — Arquitectura de dos dominios: Geo Radar Chile y Georadar.cl (ATLAS)
 
-**Estado:** Aprobado
+**Estado:** Aprobado. Reemplazado parcialmente por ADR-013.
 **Fecha:** 2026-06-29
 
 ## Contexto
