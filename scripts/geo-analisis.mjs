@@ -1,3 +1,5 @@
+import { guides } from './guias-sector.mjs';
+
 // Reparto con Geo Análisis (ADR-013): ATLAS enseña y deriva; Geo Análisis publica los casos completos y vende.
 const GEO = 'https://www.geoanalisis.cl';
 const metodo = ['/georadar-gpr/', '¿Necesita aplicar esto en un proyecto?', 'Geo Análisis evalúa el sitio, realiza la prospección y entrega los resultados con sus límites.', 'Ver el servicio de georradar'];
@@ -93,6 +95,8 @@ export function connect(document, route) {
     const cards = Object.entries(cases).map(([url, c]) => `<article class="card"><p class="eyebrow">${c.sector}</p><h2><a href="${url}">${c.title}</a></h2><p>${c.lesson}</p></article>`).join('');
     replaceContent(document, `<main><header class="hero"><div class="container hero-content"><p class="eyebrow">Casos de aplicación</p><h1>Casos de aplicación GPR</h1><p class="lead">Qué se necesitaba resolver en cada trabajo y qué enseña sobre el método.</p></div></header><section><div class="container"><div class="atlas-case-list">${cards}</div><p><a href="${GEO}/casos-de-exito/">Ver los casos completos en Geo Análisis ↗</a></p></div></section></main>`);
   } else if (services[route]) {
+    const slot = document.getElementById('casos-aplicados');
+    if (slot) slot.outerHTML = guides[route].cases;
     const [target, question, context, label] = services[route];
     const block = `<section class="atlas-service-section"><div class="container"><div class="card atlas-service"><h2>${question}</h2><p>${context}</p><a class="btn btn-outline" href="${GEO + target}">${label} ↗</a></div></div></section>`;
     document.querySelector('footer').insertAdjacentHTML('beforebegin', block);
